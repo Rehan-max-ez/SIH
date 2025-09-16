@@ -10,3 +10,5 @@ def create_app():
 
     app.register_blueprint(routes)
     return app
+
+#this is to test if git works fine or not
