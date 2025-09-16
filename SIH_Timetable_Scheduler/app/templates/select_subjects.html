@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Select Subjects</title>
+</head>
+<body>
+  <h2>Select subjects for {{ department.upper() }}</h2>
+
+  <!-- ✅ Show flash messages -->
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul style="color: green;">
+        {% for msg in messages %}
+          <li>{{ msg }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST">
+    <table border="1" cellpadding="6">
+      <tr>
+        <th>Select</th>
+        <th>Code</th>
+        <th>Name</th>
+      </tr>
+      {% for sub in subjects %}
+      <tr>
+        <td><input type="checkbox" name="select_{{ sub.SubjectCode }}"></td>
+        <td>{{ sub.SubjectCode }}</td>
+        <td>{{ sub.SubjectName or '' }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    <br>
+    <button type="submit">Save Selection</button>
+  </form>
+</body>
+</html>
